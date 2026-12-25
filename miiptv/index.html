@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi IPTV · Descarga</title>
+<link rel="icon" href="icono.png">
+<style>
+  :root { --fondo:#0A0B1E; --tarjeta:#161A44; --borde:#2A2F66; --texto:#EEF0FF; --suave:#9AA0C8; --acento:#7DF9FF; --verde:#4ADE80; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:radial-gradient(1100px 560px at 85% -10%, #1C2160 0%, var(--fondo) 62%); color:var(--texto);
+         font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:36px 20px 60px; }
+  main { max-width:960px; margin:0 auto; }
+  a { color:var(--acento); }
+  .volver { font-size:14px; text-decoration:none; color:var(--suave); }
+  .cabecera { display:flex; gap:22px; align-items:center; margin:22px 0 28px; flex-wrap:wrap; }
+  .cabecera img { width:92px; height:92px; border-radius:22px; box-shadow:0 8px 30px #0008; }
+  h1 { font-size:38px; letter-spacing:-.6px; line-height:1.1; }
+  .lema { color:var(--suave); margin-top:4px; }
+  .chips { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { font-size:12.5px; font-weight:700; border-radius:20px; padding:3px 11px; background:#ffffff12; color:var(--suave); }
+  .chip.v { background:var(--acento); color:#0A0B1E; }
+  .descarga { display:grid; grid-template-columns:1fr auto; gap:22px; align-items:center; background:var(--tarjeta);
+              border:1px solid var(--borde); border-radius:20px; padding:24px; }
+  .botones { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:14px; font-weight:700; font-size:17px;
+         text-decoration:none; color:#0A0B1E; background:var(--acento); }
+  .btn.sec { background:#ffffff14; color:var(--texto); }
+  .btn:hover, .btn:focus { filter:brightness(1.1); outline:2px solid #fff6; }
+  .enlace { font-family:ui-monospace, Consolas, monospace; font-size:15px; background:#0006; border-radius:10px; padding:8px 12px;
+            display:inline-block; margin-top:12px; word-break:break-all; }
+  #qr { background:#fff; padding:10px; border-radius:14px; line-height:0; }
+  #qr img, #qr canvas { width:150px; height:150px; image-rendering:pixelated; }
+  .qrtxt { font-size:12px; color:var(--suave); text-align:center; margin-top:6px; }
+  h2 { font-size:22px; margin:40px 0 14px; }
+  .capturas { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
+  .capturas figure { background:var(--tarjeta); border:1px solid var(--borde); border-radius:16px; overflow:hidden; }
+  .capturas img { width:100%; display:block; }
+  .capturas figcaption { font-size:13px; color:var(--suave); padding:8px 12px; }
+  .pasos { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; }
+  .caja { background:var(--tarjeta); border:1px solid var(--borde); border-radius:16px; padding:18px 20px; }
+  .caja h3 { font-size:17px; margin-bottom:8px; }
+  .caja ol { padding-left:20px; color:#D6DAF5; }
+  .caja li { margin:5px 0; }
+  code { font-family:ui-monospace, Consolas, monospace; background:#0006; padding:1px 6px; border-radius:6px; font-size:14px; }
+  .novedades li { margin:4px 0; }
+  .antiguas { margin-top:14px; color:var(--suave); font-size:14px; }
+  .antiguas summary { cursor:pointer; }
+  .aviso { margin-top:40px; font-size:13.5px; color:var(--suave); border-left:3px solid #FFC857; padding:8px 14px; background:#FFC85710; border-radius:6px; }
+  @media (max-width:640px) { .descarga { grid-template-columns:1fr; } #qrcaja { display:none; } h1 { font-size:30px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="volver" href="../">← Mis programas</a>
+
+  <div class="cabecera">
+    <img src="icono.png" alt="">
+    <div>
+      <h1>Mi IPTV</h1>
+      <p class="lema">Tus listas de TV en la tele y en el móvil: varias cuentas, guía, cine y series, control parental.</p>
+      <div class="chips"><span class="chip v" id="ver">Última versión</span><span class="chip" id="fecha"></span><span class="chip">Android 5 o superior</span><span class="chip">Android TV · TV Box · móvil</span></div>
+    </div>
+  </div>
+
+  <section class="descarga">
+    <div>
+      <b style="font-size:19px">Descargar la app</b>
+      <div class="botones">
+        <a class="btn" id="apk" href="MiIPTV.apk" download>⬇ Descargar APK <span id="tam" style="font-weight:500;opacity:.75"></span></a>
+        <a class="btn sec" href="Manual%20Mi%20IPTV.pdf" target="_blank">📘 Manual (PDF)</a>
+      </div>
+      <div class="enlace" id="url"></div>
+      <p style="font-size:13px;color:var(--suave);margin-top:8px">Si ya la tienes instalada no hace falta volver aquí: la app avisa sola cuando hay versión nueva.</p>
+    </div>
+    <div id="qrcaja"><div id="qr"><img alt="Código QR de descarga" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAADeAQAAAAB6HIMaAAACBUlEQVR4Xu1YW4rCQBDs2Qn4Od7Ao0xusEda9maTo+wBhMlnYEIvVdPRH0URgv1hIxKj0bJSXf0IKndj/br/nsjnzUckiFZ8JqrGiuMmWVLnOzd39InWrKpRTRH9OKpqdYgW9IUwyhxAbCqDSJvxcnh0V95BPED1WI/5cP5egsTzduodgJ77zSwyLady0NIuf+C5K2/FTlduuq1ItCZZq0nXq26nEIJIlnk8VBkkD/O4hhCODi0VTCKqwLiSKpQAl1BVnw5Gvy1Ri6SisLJ+xiVaOq1q0ZpjBU6SXKJHvzUlQAM1N8lRiyH3yW3NALZpQGkOePbJLYCxK2ByRfotci051W2DFUCrQr9lrsEZPHoCrSAyxcwWCNgpt+wS2TeaJ3S0TrOMQu1lF9wCM/A7zTIEMwtiAMN4UMMudQunBTaODB1znyC8ou3SBU6YLaubU91yHOvBcobK69Vv0TZjuklFq6yn396NDyLxb9yrp369VTehop9Jlmtq/ZhL3VYotgmk2xIqL7PMp25xV9ajDLCsSWQCZighL8GlEmx2sO6r55p52usC2+nK666GrF4LmVO/7bsamq05GNsGr36LQsYGDIHZgfbrcoq8CGxaAqLNPwOlK7PLLDNuUSCwu+Oc7rdjtB2jlYY+5tjqZqfMfv1rN08g5t4esGMEw/7Qhs8mf7cN2j8688MWiTV11wAAAABJRU5ErkJggg=="></div><div class="qrtxt">Escanéalo con el móvil</div></div>
+  </section>
+
+  <h2>Novedades</h2>
+  <div class="caja">
+    <ul class="novedades" id="nov"><li>Cargando…</li></ul>
+    <details class="antiguas" id="hist" hidden><summary>Versiones anteriores</summary><div id="histlista"></div></details>
+  </div>
+
+  <h2>Cómo instalarla</h2>
+  <div class="pasos">
+    <div class="caja">
+      <h3>📺 En la tele (Android TV o TV Box)</h3>
+      <ol>
+        <li>Instala la app <b>Downloader</b> desde la tienda de la tele (es gratis).</li>
+        <li>Ábrela y escribe la dirección de arriba.</li>
+        <li>Cuando termine, pulsa <b>Instalar</b>. Si te lo pide, deja que Downloader instale apps.</li>
+      </ol>
+    </div>
+    <div class="caja">
+      <h3>📱 En el móvil</h3>
+      <ol>
+        <li>Pulsa <b>Descargar APK</b> (o escanea el código).</li>
+        <li>Abre el archivo descargado y pulsa <b>Instalar</b>.</li>
+        <li>Si avisa de «origen desconocido», permite instalar desde el navegador.</li>
+      </ol>
+    </div>
+    <div class="caja">
+      <h3>🔄 Actualizar</h3>
+      <ol>
+        <li>Al abrir la app, si hay versión nueva verás un aviso.</li>
+        <li>Pulsa <b>Actualizar ahora</b>: se descarga e instala sin perder cuentas ni Mis canales.</li>
+        <li>También en <b>Ajustes → Información → Buscar actualizaciones</b>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>Así se ve</h2>
+  <div class="capturas">
+    <figure><img src="img/inicio.jpg" alt="" loading="lazy"><figcaption>Pantalla de inicio</figcaption></figure>
+    <figure><img src="img/cine.jpg" alt="" loading="lazy"><figcaption>Cine y series con carátulas</figcaption></figure>
+    <figure><img src="img/movilhorizontal.jpg" alt="" loading="lazy"><figcaption>En el móvil, en horizontal</figcaption></figure>
+  </div>
+
+  <p class="aviso">Mi IPTV es solo un reproductor: <b>no incluye canales, listas ni ningún contenido</b>. Necesitas tus propias listas o suscripciones.</p>
+</main>
+
+<script>
+  document.getElementById('url').textContent = new URL('MiIPTV.apk', location.href).href;
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function lista(arr) { return (arr || []).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join(''); }
+  fetch('version.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+    document.getElementById('ver').textContent = 'Versión ' + j.version;
+    if (j.fecha) document.getElementById('fecha').textContent = j.fecha;
+    if (j.tam) document.getElementById('tam').textContent = '· ' + (j.tam / 1048576).toFixed(1) + ' MB';
+    document.getElementById('nov').innerHTML = lista(j.novedades) || '<li>Mejoras y correcciones.</li>';
+    if (j.historial && j.historial.length) {
+      document.getElementById('hist').hidden = false;
+      document.getElementById('histlista').innerHTML = j.historial.map(function (h) {
+        return '<p style="margin-top:10px"><b>' + esc(h.version) + '</b> · ' + esc(h.fecha || '') + '</p><ul>' + lista(h.novedades) + '</ul>';
+      }).join('');
+    }
+  }).catch(function () { document.getElementById('nov').innerHTML = '<li>Mejoras y correcciones.</li>'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+    "code":  16,
+    "version":  "1.15",
+    "fecha":  "25/12/2026",
+    "apk":  "MiIPTV.apk",
+    "tam":  2563351,
+    "novedades":  [
+                      "Avisos de versión nueva dentro de la app: se actualiza sola sin perder cuentas ni canales",
+                      "Nuevo selector de cuentas más bonito, con el estado de cada suscripción",
+                      "El móvil en horizontal se ve como la tele, y no se pierde el canal al girar"
+                  ],
+    "historial":  [
+                      {
+                          "version":  "1.13",
+                          "fecha":  "23/12/2026",
+                          "novedades":  [
+                                            "Girar el móvil mantiene el canal, el grupo y la búsqueda",
+                                            "Arreglos en el control parental al girar"
+                                        ]
+                      }
+                  ]
+}

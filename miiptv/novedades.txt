@@ -1,0 +1,3 @@
+Avisos de versión nueva dentro de la app: se actualiza sola sin perder cuentas ni canales
+Nuevo selector de cuentas más bonito, con el estado de cada suscripción
+El móvil en horizontal se ve como la tele, y no se pierde el canal al girar
